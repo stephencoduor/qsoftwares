@@ -268,7 +268,7 @@ footer.site{max-width:1100px;margin:0 auto 40px;padding:0 16px;color:var(--muted
 </table>
 <div class="callout callout-tip">
 <div class="ctitle">Tip</div>
-<p><strong>Kobo Admin Plus is free, with every dashboard and the full analytics module, for organisations on the QSOFTWARES managed self-hosting package.</strong> Sign up by 20 December 2026 to start in 2027 with it included. <a href="https://qsoftwares.org/kobo-support">Contact us</a> or call +254 101 609 998.</p>
+<p><strong>Kobo Admin Plus is free for good, licence included, with every dashboard and the full analytics module, for organisations whose KoboToolbox server QSOFTWARES hosts.</strong> Sign up by 20 December 2026 to start in 2027 with it included. <a href="https://qsoftwares.org/kobo-support">Contact us</a> or call +254 101 609 998.</p>
 </div>
 <h1 id="how-it-fits-with-kobotoolbox">1. How it fits with KoboToolbox</h1>
 <p><strong>Kobo Admin Plus runs inside your KoboToolbox server, so the people, permissions and data stay where they are.</strong> Enumerators keep sending interviews with KoboCollect or Enketo. Kobo Admin Plus reads those interviews from KoboToolbox’s own database and shows them to the people KoboToolbox already allows to see them.</p>
@@ -678,7 +678,7 @@ footer.site{max-width:1100px;margin:0 auto 40px;padding:0 16px;color:var(--muted
 </tr>
 <tr class="even">
 <td><strong>Cost</strong></td>
-<td>Free with the managed self-hosting package</td>
+<td>Free for good when QSOFTWARES hosts your KoboToolbox server</td>
 <td>Pro licences to share reports</td>
 </tr>
 </tbody>
@@ -940,7 +940,7 @@ footer.site{max-width:1100px;margin:0 auto 40px;padding:0 16px;color:var(--muted
 <figcaption aria-hidden="true">Bulk edit through KoboToolbox’s own bulk edit, 200 submissions at a time, with Undo</figcaption>
 </figure>
 <h1 id="operations-monitoring-kubernetes-and-load-testing">7. Operations: monitoring, Kubernetes and load testing</h1>
-<p><strong>The dashboards above are for your survey team. This chapter is about the server underneath, and how QSOFTWARES keeps it healthy.</strong> Kobo Admin Plus’s own dashboards are not Grafana; Grafana is the operations layer QSOFTWARES runs around a self-hosted KoboToolbox server.</p>
+<p><strong>The dashboards above are for your survey team. This chapter is about the server underneath, and how QSOFTWARES keeps it healthy.</strong> Kobo Admin Plus’s own dashboards are not Grafana. The Grafana monitoring below is what QSOFTWARES uses around a self-hosted KoboToolbox server, and it is taught step by step in the QSOFTWARES training courses.</p>
 <h2 id="installed-the-kobotoolbox-way">7.1 Installed the KoboToolbox way</h2>
 <p>On Kubernetes, Kobo Admin Plus installs with the <strong>official KoboToolbox Helm chart</strong> and the same upstream image: its code goes in as a ConfigMap, and a small patch touches only the KoboToolbox web Deployment. There is no fork, so a KoboToolbox upgrade stays a version bump, and removing the patch rolls it back with one <code>helm upgrade</code>.</p>
 <div class="callout callout-insight">
@@ -1067,7 +1067,8 @@ footer.site{max-width:1100px;margin:0 auto 40px;padding:0 16px;color:var(--muted
 <h2 id="production-readiness">7.4 Production readiness</h2>
 <p>A stock kobo-install server scores <strong>14 out of 45</strong> on the QSOFTWARES production scorecard: no tested backups, no monitoring, no high availability, no resource limits and no disaster-recovery drill. The QSOFTWARES Docker production layer brings the same server to <strong>33 out of 45</strong>: backups proven by a timed restore, alerts that watch the server, a health check and a resource limit on every container, and upgrades with a check before and after. On Kubernetes, scaling and high availability come on top.</p>
 <h1 id="getting-kobo-admin-plus">8. Getting Kobo Admin Plus</h1>
-<p><strong>Kobo Admin Plus comes with the QSOFTWARES managed self-hosting package for KoboToolbox, free, with every dashboard and the full analytics module.</strong> The package covers running, upgrading and monitoring your self-hosted KoboToolbox server.</p>
+<p><strong>Kobo Admin Plus is free for good, licence included, for every organisation whose self-hosted KoboToolbox server QSOFTWARES hosts.</strong> You get every dashboard and the full analytics module, and it stays free for as long as QSOFTWARES is your hosting provider. The self-hosting package covers running, upgrading and monitoring the server.</p>
+<p><strong>Training comes with it.</strong> The QSOFTWARES admin courses are free, and the training courses, including the Grafana monitoring in chapter 7, are free for organisations on QSOFTWARES self-hosting. <a href="https://qsoftwares.org/training">See the training</a>.</p>
 <div class="callout callout-tip">
 <div class="ctitle">Tip</div>
 <p><strong>The current offer runs until 20 December 2026.</strong> Organisations that sign up by then start 2027 with managed support and Kobo Admin Plus included. <a href="https://qsoftwares.org/kobo-support">See the support plans</a>, write to <a href="mailto:info@qsoftwares.org">info@qsoftwares.org</a> or call <a href="tel:+254101609998">+254 101 609 998</a>.</p>
@@ -1106,6 +1107,7 @@ footer.site{max-width:1100px;margin:0 auto 40px;padding:0 16px;color:var(--muted
 <h2 id="common-questions">8.2 Common questions</h2>
 <p><strong>Does it change KoboToolbox?</strong> No. KoboToolbox’s code is not touched. Kobo Admin Plus is added next to it and can be removed with one command.</p>
 <p><strong>Does our data leave our server?</strong> No. Kobo Admin Plus reads KoboToolbox’s own database. Only what you choose to send leaves the server: an export, a report email, or a donor link’s counts.</p>
+<p><strong>Is it really free?</strong> Yes. Kobo Admin Plus and its licence are free for good, for as long as QSOFTWARES hosts your KoboToolbox server. There is no per-user or per-project fee.</p>
 <p><strong>Do our staff need new accounts or licences?</strong> No. Everyone signs in with their KoboToolbox account and sees what KoboToolbox already lets them see.</p>
 <p><strong>Which languages?</strong> English, French and Spanish on every page.</p>
 <p><strong>Can a donor see personal data?</strong> No. Donor links and donor emails show counts and shares only, and the server refuses the reports that would show places or enumerators.</p>
