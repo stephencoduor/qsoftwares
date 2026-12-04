@@ -13,8 +13,8 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-// Theme leftovers no page links to; their links point at demo pages that were never added.
-const LEGACY = new Set(['home-3-light.html', 'test.html']);
+// Pages to skip (none since the theme leftovers were removed).
+const LEGACY = new Set();
 const pages = readdirSync(root).filter((f) => f.endsWith('.html') && !LEGACY.has(f)).concat(['tools/playbook/template.html']);
 // The playbook's #part-N ids exist only once the encrypted body is decrypted in the browser.
 const RUNTIME_ANCHOR = /^part-\d+$/;
