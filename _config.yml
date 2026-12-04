@@ -1,0 +1,10 @@
+# GitHub Pages build settings. Only the website is published; everything
+# listed here stays in the repository but is never served on qsoftwares.org.
+exclude:
+  - functions/
+  - tools/
+  - LICENSE
+  - README.md
+  - "*.md"
+  - package.json
+  - package-lock.json
