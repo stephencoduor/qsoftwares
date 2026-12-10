@@ -12,6 +12,6 @@
     "nodemailer": "^6.9.14"
   },
   "devDependencies": {
-    "smtp-server": "^3.13.4"
+    "smtp-server": "^3.21.9"
   }
 }
