@@ -8,7 +8,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@google-cloud/functions-framework": "^3.4.0",
+    "@google-cloud/functions-framework": "^5.0.5",
     "nodemailer": "^6.9.14"
   },
   "devDependencies": {
