@@ -2,3 +2,8 @@ tmp/
 .claude/worktrees/
 # partner registry and the plaintext playbook never go in this public repo
 private/
+
+# local Claude settings hold machine paths
+.claude/settings.local.json
+# internal notes stay out of this public repo
+*.local.md
