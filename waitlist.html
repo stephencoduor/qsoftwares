@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobo Admin Plus open source: join the waiting list | QSOFTWARES</title>
+<meta name="description" content="The free edition of Kobo Admin Plus, dashboards and analytics for self-hosted KoboToolbox, is going open source. Join the waiting list to get it first.">
+<meta property="og:title" content="Kobo Admin Plus is going open source">
+<meta property="og:description" content="Dashboards and analytics for self-hosted KoboToolbox. Join the waiting list to get the free edition first.">
+<meta property="og:image" content="https://qsoftwares.org/img/email/kobo-admin-plus/hero-dashboard.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#031b4e;--navy2:#07225c;--green:#02c18b;--green-text:#04785a;--tint:#e3f7f0;--ink:#031b4e;--ink2:#33405e;--muted:#5b6680;--line:#dde9e4;--bg:#f5faf8;--paper:#fff;--f-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-body:'Karla',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-head);line-height:1.2;letter-spacing:-.01em;margin:0}
+a{color:var(--green-text)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 14px/1 var(--f-head);letter-spacing:3px}
+.brand b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--green);color:#fff;font:900 19px/1 'Arial Black',Arial,sans-serif;letter-spacing:0}
+.bar nav a{color:#c9d5ec;text-decoration:none;font-size:15px;margin-left:18px}
+.bar nav a:hover{color:#fff}
+.hero{padding:44px 0 56px;background:radial-gradient(900px 380px at 85% -10%,rgba(2,193,139,.28),transparent 70%),var(--navy)}
+.pill{display:inline-block;background:var(--green);color:#04261c;font:800 12px/1 var(--f-head);letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:20px}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,50px);font-weight:800;margin-top:16px;max-width:820px}
+.hero h1 span{color:var(--green)}
+.hero p.lede{color:#d5deef;font-size:clamp(16px,2.2vw,19px);max-width:720px;margin:14px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:30px;padding:13px 26px;font:700 15px/1.2 var(--f-head);text-decoration:none}
+.btn-green{background:var(--green);color:#04261c}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.card{background:var(--paper);border-radius:12px;overflow:hidden;border:0;padding:0;text-align:left;cursor:zoom-in;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);outline:3px solid var(--green);outline-offset:2px}
+.card img{aspect-ratio:3/2;object-fit:cover;object-position:top;width:100%}
+.card div{padding:12px 14px 14px;font-family:var(--f-body)}
+.card strong{display:block;font:800 16px/1.3 var(--f-head);color:var(--navy)}
+.card span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.card em{display:block;font-style:normal;color:var(--green-text);font-weight:700;font-size:13px;margin-top:6px}
+main{padding:52px 0 64px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}
+h2{font-size:26px;font-weight:800}
+.kicker{font:700 12px/1 var(--f-head);letter-spacing:2px;text-transform:uppercase;color:var(--green-text);margin-bottom:8px}
+ul.ticks{list-style:none;padding:0;margin:16px 0 0}
+ul.ticks li{position:relative;padding-left:28px;margin:10px 0;color:var(--ink2)}
+ul.ticks li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+ul.ticks b{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.steps div{background:var(--tint);border-radius:10px;padding:14px;font-size:14px;color:var(--ink2)}
+.steps b{display:block;font:800 22px/1 var(--f-head);color:var(--green-text);margin-bottom:6px}
+.offer{margin-top:22px;border:2px solid var(--navy2);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--ink2)}
+.offer strong{color:var(--navy)}
+form label{display:block;font:600 14px/1.3 var(--f-head);color:var(--navy);margin:14px 0 6px}
+form label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],select,textarea{width:100%;font:16px/1.4 var(--f-body);color:var(--ink);background:#fff;border:1px solid #cbd6e2;border-radius:8px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:4px}
+.checks label,.consent{display:flex;gap:8px;align-items:flex-start;font:400 15px/1.4 var(--f-body);color:var(--ink2);margin:4px 0;cursor:pointer}
+.checks input,.consent input{margin-top:3px;accent-color:var(--green)}
+.consent{margin-top:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form .btn-green{width:100%;margin-top:18px;font-size:16px;padding:15px}
+form .btn-green:disabled{opacity:.6;cursor:wait}
+#wlMsg{margin-top:12px;font-size:15px}
+#wlMsg .ok{background:var(--tint);color:#04503b;border-radius:8px;padding:12px 14px}
+#wlMsg .err{background:#fdecea;color:#8a1f15;border-radius:8px;padding:12px 14px}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+footer{background:var(--navy);color:#a9b8d6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:#fff}
+dialog{border:0;padding:0;border-radius:12px;max-width:min(1100px,94vw);max-height:92vh;background:#0b1f3a;color:#fff}
+dialog::backdrop{background:rgba(3,15,40,.82)}
+dialog img{max-height:78vh;width:auto;margin:0 auto}
+dialog .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:15px}
+dialog .cap a{color:var(--green)}
+dialog button.x{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.two,.checks,.steps{grid-template-columns:1fr}.bar nav a:not(:last-child){display:none}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/"><b>Q</b>QSOFTWARES</a>
+        <nav><a href="/kobo-support">KoboToolbox support</a><a href="/docs/kobo-admin-plus/">Documentation</a></nav>
+      </div>
+      <span class="pill">Coming soon &middot; Open source</span>
+      <h1>Kobo Admin Plus is going <span>open source.</span></h1>
+      <p class="lede">We are releasing a free edition of Kobo Admin Plus, the dashboards and analytics add-on for self-hosted KoboToolbox, as open source. Join the waiting list and you will be the first to get it.</p>
+      <div class="cta-row">
+        <a class="btn btn-green" href="#join">Join the waiting list</a>
+        <a class="btn btn-ghost" href="/docs/kobo-admin-plus/">See what it does</a>
+      </div>
+      <div class="cards">
+        <button class="card" type="button" data-src="docs/kobo-admin-plus/img/project-dashboard.webp" data-cap="Project dashboard: live totals, submissions per day and review status for every project" data-link="/docs/kobo-admin-plus/#project-dashboards">
+          <img src="docs/kobo-admin-plus/img/project-dashboard.webp" alt="Kobo Admin Plus project dashboard" width="1440" height="1500" loading="eager">
+          <div><strong>Live dashboards</strong><span>Every project, updated as interviews arrive</span><em>Click to enlarge</em></div>
+        </button>
+        <button class="card" type="button" data-src="docs/kobo-admin-plus/img/report-executive.webp" data-cap="Executive summary report: headline numbers, weekly trend and what to look at, in words" data-link="/docs/kobo-admin-plus/#the-analytics-module">
+          <img src="docs/kobo-admin-plus/img/report-executive.webp" alt="Kobo Admin Plus executive summary report" width="1600" height="1007" loading="eager">
+          <div><strong>Reports in one click</strong><span>Ready-made reports on live KoboToolbox data</span><em>Click to enlarge</em></div>
+        </button>
+        <button class="card" type="button" data-src="docs/kobo-admin-plus/img/data-quality.webp" data-cap="Data quality: six checks on every interview and a review queue for your team" data-link="/docs/kobo-admin-plus/#enumerators-and-data-quality">
+          <img src="docs/kobo-admin-plus/img/data-quality.webp" alt="Kobo Admin Plus data quality page" width="1600" height="1111" loading="lazy">
+          <div><strong>Data you can trust</strong><span>Quality checks and enumerator follow-up</span><em>Click to enlarge</em></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap grid">
+    <section>
+      <div class="kicker">Why join the list</div>
+      <h2>Be first to run it on your own KoboToolbox server</h2>
+      <ul class="ticks">
+        <li><b>The release email</b> with the source code and the install guide, the day it is published.</li>
+        <li><b>A say in what comes first.</b> Tell us what you need below, and we will use it to plan the first release.</li>
+        <li><b>Invitations to live demos</b> in Nairobi and on YouTube, recorded for anyone who cannot attend.</li>
+        <li><b>No spam.</b> Only news about the open-source release and Kobo Admin Plus. Unsubscribe from any email.</li>
+      </ul>
+      <div class="steps">
+        <div><b>1</b>Join the list today</div>
+        <div><b>2</b>We email you when the code is published</div>
+        <div><b>3</b>Install it on your self-hosted KoboToolbox</div>
+      </div>
+      <div class="offer"><strong>Rather have it running this month?</strong> Until 20 December, organisations that take a QSOFTWARES self-hosting package get Kobo Admin Plus set up and managed for them, with every dashboard and the analytics module. <a href="mailto:support@qsoftwares.org?subject=Self-hosting%20package%20%2B%20Kobo%20Admin%20Plus">Ask about the offer</a>.</div>
+    </section>
+
+    <section class="panel" id="join">
+      <div class="kicker">Waiting list</div>
+      <h2>Get the open-source release</h2>
+      <form id="wlForm" novalidate data-qs-guard>
+        <div class="two">
+          <div><label for="wlName">Your name</label><input id="wlName" type="text" name="name" autocomplete="name" required></div>
+          <div><label for="wlEmail">Work email</label><input id="wlEmail" type="email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="two">
+          <div><label for="wlOrg">Organisation</label><input id="wlOrg" type="text" name="organisation" autocomplete="organization" required></div>
+          <div><label for="wlRole">Your role <small>(optional)</small></label><input id="wlRole" type="text" name="role" placeholder="e.g. M&amp;E lead, IT admin"></div>
+        </div>
+        <label for="wlSetup">How do you run KoboToolbox today?</label>
+        <select id="wlSetup" name="setup" required>
+          <option value="">Choose one</option>
+          <option>Self-hosted with Docker Compose</option>
+          <option>Self-hosted on Kubernetes</option>
+          <option>On kf.kobotoolbox.org or eu.kobotoolbox.org</option>
+          <option>Planning to self-host</option>
+          <option>Not using KoboToolbox yet</option>
+        </select>
+        <label>What would you use first? <small>(pick any)</small></label>
+        <div class="checks">
+          <label><input type="checkbox" name="interest" value="Dashboards"> Dashboards</label>
+          <label><input type="checkbox" name="interest" value="Analytics and reports"> Analytics and reports</label>
+          <label><input type="checkbox" name="interest" value="Enumerators and data quality"> Enumerators and data quality</label>
+          <label><input type="checkbox" name="interest" value="Donor share links"> Donor share links</label>
+          <label><input type="checkbox" name="interest" value="A usable /admin"> A usable /admin</label>
+          <label><input type="checkbox" name="interest" value="Contributing code"> Contributing code</label>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="wlUrl">Website</label><input id="wlUrl" type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" required> <span>Email me about the open-source release and Kobo Admin Plus. I can unsubscribe at any time.</span></label>
+        <button class="btn btn-green" type="submit">Join the waiting list</button>
+        <div id="wlMsg" role="status" aria-live="polite"></div>
+        <p class="fine">We use your details only for this list. QSOFTWARES Limited, P.O. Box 13000-00400, Nairobi, Kenya.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 QSOFTWARES Limited &middot; Progress, powered by tech.</span>
+    <span><a href="/docs/kobo-admin-plus/">Kobo Admin Plus documentation</a> &middot; <a href="mailto:info@qsoftwares.org">info@qsoftwares.org</a></span>
+  </div>
+</footer>
+
+<dialog id="shot" aria-label="Screenshot">
+  <button class="x" type="button" aria-label="Close">&times;</button>
+  <img alt="">
+  <div class="cap"><span></span><a href="#">Read more &rarr;</a></div>
+</dialog>
+
+<script src="js/jquery-3.2.1.min.js"></script>
+<script src="js/contact-endpoint.js"></script>
+<script src="js/form-guard.js"></script>
+<script>
+(function () {
+  var dlg = document.getElementById('shot');
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var img = dlg.querySelector('img');
+      img.src = c.dataset.src; img.alt = c.dataset.cap;
+      dlg.querySelector('.cap span').textContent = c.dataset.cap;
+      dlg.querySelector('.cap a').href = c.dataset.link;
+      if (dlg.showModal) dlg.showModal(); else window.open(c.dataset.src, '_blank');
+    });
+  });
+  dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  var form = document.getElementById('wlForm'), msg = $('#wlMsg');
+  function say(cls, text) { msg.html('<div class="' + cls + '"></div>').find('div').text(text); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (form.elements[n].value || '').trim(); };
+    var interests = $(form).find('[name=interest]:checked').map(function () { return this.value; }).get();
+    if (!v('name') || !v('email') || !v('organisation') || !v('setup')) return say('err', 'Please fill in your name, email, organisation and how you run KoboToolbox.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return say('err', 'Please enter a valid email address.');
+    if (!form.elements.consent.checked) return say('err', 'Please tick the box so we can email you about the release.');
+    var btn = $(form).find('[type=submit]').prop('disabled', true).text('Joining…');
+    var data = {
+      contactName: v('name'),
+      contactEmail: v('email'),
+      website_url: v('website_url'),
+      contactMessage: [
+        '[Kobo Admin Plus open-source waiting list]',
+        'Organisation: ' + v('organisation'),
+        'Role: ' + (v('role') || '-'),
+        'KoboToolbox setup: ' + v('setup'),
+        'Would use first: ' + (interests.join(', ') || '-'),
+        'Consent: yes, email me about the open-source release (' + new Date().toISOString() + ')',
+        'Page: ' + location.href
+      ].join('\n')
+    };
+    $.extend(data, qsGuardFields(form));
+    $.ajax({ url: window.QS_CONTACT_ENDPOINT, method: 'POST', data: data })
+      .done(function (res) {
+        var r = typeof res === 'string' ? JSON.parse(res) : res;
+        if (r && r[0] === 'success') { say('ok', "You're on the list. We'll email you when the open-source release is out."); form.reset(); }
+        else say('err', 'Something went wrong. Please try again, or email info@qsoftwares.org.');
+      })
+      .fail(function (xhr) { say('err', $('<div>').html(qsErrorText(xhr)).text() || 'Something went wrong. Please try again, or email info@qsoftwares.org.'); })
+      .always(function () { qsGuardReset(form); btn.prop('disabled', false).text('Join the waiting list'); });
+  });
+})();
+</script>
+</body>
+</html>
