@@ -128,7 +128,7 @@ async function contactForm(req, res) {
   let subject = 'New Contact Form Submission';
   if (message.includes('[KoboToolbox Support Request]')) subject = `KoboToolbox Support Request from ${name}`;
   else if (message.includes('[Training Enquiry]')) subject = `Training Enquiry from ${name}`;
-  else if (message.includes('[Kobo Admin Plus open-source waiting list]')) subject = `Waiting list: Kobo Admin Plus open source, ${name}`;
+  else if (message.includes('[Admin Plus for KoboToolbox open-source waiting list]')) subject = `Waiting list: Admin Plus for KoboToolbox open source, ${name}`;
 
   const html =
     '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;">' +
